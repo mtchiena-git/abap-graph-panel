@@ -1,0 +1,15 @@
+{
+  "name": "abap2graphify",
+  "version": "0.1.0",
+  "description": "Graphify graph.json from ABAP via abaplint",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@abaplint/core": "^2.120.135"
+  },
+  "bin": {
+    "abap2graphify": "abap2graphify.js"
+  }
+}

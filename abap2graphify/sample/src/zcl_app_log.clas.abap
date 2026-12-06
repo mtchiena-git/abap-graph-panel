@@ -1,0 +1,9 @@
+CLASS zcl_app_log DEFINITION PUBLIC.
+  PUBLIC SECTION.
+    METHODS add_message IMPORTING iv_text TYPE string.
+ENDCLASS.
+CLASS zcl_app_log IMPLEMENTATION.
+  METHOD add_message.
+    CALL FUNCTION 'BAL_LOG_MSG_ADD_FREE_TEXT' EXPORTING i_text = iv_text.
+  ENDMETHOD.
+ENDCLASS.

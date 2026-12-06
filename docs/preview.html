@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html><head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:Segoe UI,Arial,sans-serif;font-size:12px;background:#fafafa;color:#1f2937}
+#bar{position:absolute;top:0;left:0;right:0;height:30px;line-height:30px;padding:0 8px;background:#eef1f5;border-bottom:1px solid #cbd2dc;white-space:nowrap;overflow:hidden}
+#bar button{font-size:12px;margin-left:6px}
+#q{width:130px;font-size:12px;margin-left:10px}
+#sel{font-weight:bold;margin-left:10px}
+#leg{position:absolute;right:8px;bottom:6px;background:#fff;border:1px solid #cbd2dc;padding:4px 8px;line-height:16px}
+#leg i{display:inline-block;width:10px;height:10px;border-radius:5px;margin:0 4px 0 8px}
+#msg{position:absolute;top:45%;left:0;right:0;text-align:center;color:#6b7280;font-size:14px}
+svg{position:absolute;top:31px;left:0}
+.lbl{font-size:11px;fill:#1f2937}
+.elbl{font-size:10px;fill:#374151}
+.node{cursor:pointer}
+</style></head>
+<body>
+<div id="bar"><span id="info"></span><span id="sel"></span>
+<button id="bOpen" disabled>Open in editor</button><button id="bFocus" disabled>Re-center here</button>
+<input id="q" placeholder="Find node + Enter"></div>
+<svg id="svg" xmlns="http://www.w3.org/2000/svg"><g id="view"><g id="gl"></g><g id="gn"></g></g></svg>
+<div id="leg"></div><div id="msg"></div>
+<script>
+var G = {"directed": false, "multigraph": false,
+"graph": {"schema_version": 1, "generator": "ZABAP_GRAPH_PANEL 0.1", "system": "DEV"},
+"truncated": false,
+"nodes": [
+{"id": "abap_clas_zcl_bonded_settlement", "label": "ZCL_BONDED_SETTLEMENT", "norm_label": "zcl_bonded_settlement", "file_type": "code", "source_file": "", "source_location": "", "_origin": "ast", "metadata": {"language": "abap", "kind": "class", "abap_type": "CLAS", "depth": 0, "custom": true}}
+,{"id": "abap_intf_zif_bonded_calc", "label": "ZIF_BONDED_CALC", "norm_label": "zif_bonded_calc", "file_type": "code", "source_file": "", "source_location": "", "_origin": "ast", "metadata": {"language": "abap", "kind": "interface", "abap_type": "INTF", "depth": 1, "custom": true}}
+,{"id": "abap_clas_zcl_app_log", "label": "ZCL_APP_LOG", "norm_label": "zcl_app_log", "file_type": "code", "source_file": "", "source_location": "", "_origin": "ast", "metadata": {"language": "abap", "kind": "class", "abap_type": "CLAS", "depth": 1, "custom": true}}
+,{"id": "abap_func_z_bonded_post", "label": "Z_BONDED_POST", "norm_label": "z_bonded_post", "file_type": "code", "source_file": "", "source_location": "", "_origin": "ast", "metadata": {"language": "abap", "kind": "function", "abap_type": "FUNC", "depth": 1, "custom": true}}
+,{"id": "abap_tabl_zbonded_stock", "label": "ZBONDED_STOCK", "norm_label": "zbonded_stock", "file_type": "code", "source_file": "", "source_location": "", "_origin": "ast", "metadata": {"language": "abap", "kind": "table", "abap_type": "TABL", "depth": 1, "custom": true}}
+,{"id": "abap_tabl_zbonded_result", "label": "ZBONDED_RESULT", "norm_label": "zbonded_result", "file_type": "code", "source_file": "", "source_location": "", "_origin": "ast", "metadata": {"language": "abap", "kind": "table", "abap_type": "TABL", "depth": 1, "custom": true}}
+,{"id": "abap_prog_zbonded_annual", "label": "ZBONDED_ANNUAL", "norm_label": "zbonded_annual", "file_type": "code", "source_file": "", "source_location": "", "_origin": "ast", "metadata": {"language": "abap", "kind": "program", "abap_type": "PROG", "depth": 1, "custom": true}}
+,{"id": "abap_tran_zbond01", "label": "ZBOND01", "norm_label": "zbond01", "file_type": "code", "source_file": "", "source_location": "", "_origin": "ast", "metadata": {"language": "abap", "kind": "transaction", "abap_type": "TRAN", "depth": 2, "custom": true}}
+,{"id": "abap_func_bal_log_msg_add_free_text", "label": "BAL_LOG_MSG_ADD_FREE_TEXT", "norm_label": "bal_log_msg_add_free_text", "file_type": "code", "source_file": "", "source_location": "", "_origin": "ast", "metadata": {"language": "abap", "kind": "function", "abap_type": "FUNC", "depth": 2, "custom": false}}
+],
+"links": [
+{"source": "abap_clas_zcl_bonded_settlement", "target": "abap_intf_zif_bonded_calc", "relation": "implements", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "", "source_location": "", "_origin": "ast", "weight": 1, "via": ""}
+,{"source": "abap_clas_zcl_bonded_settlement", "target": "abap_clas_zcl_app_log", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "", "source_location": "", "_origin": "ast", "weight": 1, "via": "RUN -> ADD_MESSAGE"}
+,{"source": "abap_clas_zcl_bonded_settlement", "target": "abap_clas_zcl_app_log", "relation": "references", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "", "source_location": "", "_origin": "ast", "weight": 1, "via": "RUN"}
+,{"source": "abap_clas_zcl_bonded_settlement", "target": "abap_func_z_bonded_post", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "", "source_location": "", "_origin": "ast", "weight": 1, "via": "POST_RESULT"}
+,{"source": "abap_clas_zcl_bonded_settlement", "target": "abap_tabl_zbonded_stock", "relation": "uses_table", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "", "source_location": "", "_origin": "ast", "weight": 1, "via": ""}
+,{"source": "abap_clas_zcl_bonded_settlement", "target": "abap_tabl_zbonded_result", "relation": "uses_table", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "", "source_location": "", "_origin": "ast", "weight": 1, "via": ""}
+,{"source": "abap_prog_zbonded_annual", "target": "abap_clas_zcl_bonded_settlement", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "", "source_location": "", "_origin": "ast", "weight": 2, "via": " -> RUN"}
+,{"source": "abap_tran_zbond01", "target": "abap_prog_zbonded_annual", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "", "source_location": "", "_origin": "ast", "weight": 1, "via": ""}
+,{"source": "abap_func_z_bonded_post", "target": "abap_tabl_zbonded_result", "relation": "uses_table", "confidence": "INFERRED", "confidence_score": 0.7, "source_file": "", "source_location": "", "_origin": "ast", "weight": 1, "via": ""}
+,{"source": "abap_clas_zcl_app_log", "target": "abap_func_bal_log_msg_add_free_text", "relation": "calls", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "", "source_location": "", "_origin": "ast", "weight": 1, "via": "ADD_MESSAGE"}
+],
+"hyperedges": []}
+;
+var COL = {CLAS:'#2563eb',INTF:'#7c3aed',PROG:'#059669',FUNC:'#d97706',FUGR:'#92400e',TABL:'#dc2626',TRAN:'#0891b2'};
+var NAME = {CLAS:'Class',INTF:'Interface',PROG:'Program',FUNC:'Function module',FUGR:'Function group',TABL:'Table',TRAN:'Transaction'};
+var NS = 'http://www.w3.org/2000/svg';
+var svg = document.getElementById('svg'), view = document.getElementById('view');
+var gl = document.getElementById('gl'), gn = document.getElementById('gn');
+var nodes = G.nodes || [], links = [], byId = {}, sel = null;
+var tx = 0, ty = 0, sc = 1, W = 800, H = 500, i, j;
+function el(n, a, p) { var e = document.createElementNS(NS, n), k; for (k in a) { e.setAttribute(k, a[k]); } if (p) { p.appendChild(e); } return e; }
+function size() { W = document.documentElement.clientWidth; H = document.documentElement.clientHeight - 31; svg.setAttribute('width', W); svg.setAttribute('height', H); }
+size();
+for (i = 0; i < nodes.length; i++) {
+  var n = nodes[i]; n.t = n.metadata.abap_type; n.d = n.metadata.depth; n.deg = 0; n.nb = {}; byId[n.id] = n;
+}
+// merge parallel edges (same direction) into one drawn line
+var pair = {};
+for (i = 0; i < (G.links || []).length; i++) {
+  var l = G.links[i], a = byId[l.source], b = byId[l.target];
+  if (!a || !b) { continue; }
+  var key = l.source + '>' + l.target, m = pair[key];
+  if (!m) { m = pair[key] = {a: a, b: b, rel: [], tip: [], inf: false}; links.push(m); a.deg++; b.deg++; a.nb[b.id] = 1; b.nb[a.id] = 1; }
+  m.rel.push(l.relation);
+  m.tip.push(l.relation + ' (' + l.weight + 'x)' + (l.via ? ': ' + l.via : '') + (l.confidence !== 'EXTRACTED' ? ' [' + l.confidence + ']' : ''));
+  if (l.confidence !== 'EXTRACTED') { m.inf = true; }
+}
+// ---- layout: rings by depth, then a short force simulation ----
+function layout() {
+  var cx = W / 2, cy = H / 2, cnt = {}, idx = {}, it, dx, dy, d, f, a, b, K = 90;
+  for (i = 0; i < nodes.length; i++) { cnt[nodes[i].d] = (cnt[nodes[i].d] || 0) + 1; }
+  for (i = 0; i < nodes.length; i++) {
+    a = nodes[i]; idx[a.d] = (idx[a.d] || 0) + 1;
+    var ang = 2 * Math.PI * idx[a.d] / cnt[a.d] + a.d * 0.5, r = a.d * 170;
+    a.x = cx + r * Math.cos(ang); a.y = cy + r * Math.sin(ang);
+  }
+  for (it = 0; it < 300; it++) {
+    var t = 20 * (1 - it / 300) + 0.5;
+    for (i = 0; i < nodes.length; i++) { nodes[i].fx = 0; nodes[i].fy = 0; }
+    for (i = 0; i < nodes.length; i++) {
+      for (j = i + 1; j < nodes.length; j++) {
+        a = nodes[i]; b = nodes[j]; dx = a.x - b.x; dy = a.y - b.y; d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+        f = K * K / d; if (d > 600) { continue; }
+        a.fx += dx / d * f; a.fy += dy / d * f; b.fx -= dx / d * f; b.fy -= dy / d * f;
+      }
+    }
+    for (i = 0; i < links.length; i++) {
+      a = links[i].a; b = links[i].b; dx = a.x - b.x; dy = a.y - b.y; d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+      f = d * d / (K * 1.6);
+      a.fx -= dx / d * f; a.fy -= dy / d * f; b.fx += dx / d * f; b.fy += dy / d * f;
+    }
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i]; a.fx += (cx - a.x) * 0.03; a.fy += (cy - a.y) * 0.05;
+      d = Math.sqrt(a.fx * a.fx + a.fy * a.fy) || 0.01; f = Math.min(d, t);
+      if (a.d === 0) { a.x = cx; a.y = cy; } else { a.x += a.fx / d * f; a.y += a.fy / d * f; }
+    }
+  }
+}
+function rad(n) { return (n.d === 0 ? 12 : 7) + Math.min(n.deg, 10) * 0.6; }
+function ev(action, n) { window.location.href = 'sapevent:' + action + '?type=' + encodeURIComponent(n.t) + '&name=' + encodeURIComponent(n.label); }
+function build() {
+  var n, g, l;
+  for (i = 0; i < links.length; i++) {
+    l = links[i]; l.g = el('g', {}, gl);
+    l.line = el('line', {stroke: '#9aa3af', 'stroke-width': 1.2}, l.g);
+    if (l.inf) { l.line.setAttribute('stroke-dasharray', '4,3'); }
+    l.arrow = el('polygon', {fill: '#9aa3af'}, l.g);
+    l.text = el('text', {'class': 'elbl', 'text-anchor': 'middle', display: 'none'}, l.g);
+    l.text.appendChild(document.createTextNode(l.rel.join(', ')));
+    el('title', {}, l.g).appendChild(document.createTextNode(l.a.label + ' -> ' + l.b.label + '\n' + l.tip.join('\n')));
+  }
+  for (i = 0; i < nodes.length; i++) {
+    n = nodes[i]; g = n.g = el('g', {'class': 'node'}, gn); g.__n = n;
+    n.c = el('circle', {r: rad(n), fill: COL[n.t] || '#6b7280', stroke: n.d === 0 ? '#111827' : '#fff',
+      'stroke-width': n.d === 0 ? 3 : 1.5, 'fill-opacity': n.metadata.custom ? 1 : 0.45}, g);
+    el('text', {'class': 'lbl', x: rad(n) + 3, y: 4}, g).appendChild(document.createTextNode(n.label));
+    el('title', {}, g).appendChild(document.createTextNode((NAME[n.t] || n.t) + ' ' + n.label + '\nDouble-click: open in editor'));
+  }
+}
+function place() {
+  var l, a, b, dx, dy, d, ux, uy, ex, ey, n;
+  for (i = 0; i < nodes.length; i++) { n = nodes[i]; n.g.setAttribute('transform', 'translate(' + n.x + ',' + n.y + ')'); }
+  for (i = 0; i < links.length; i++) {
+    l = links[i]; a = l.a; b = l.b; dx = b.x - a.x; dy = b.y - a.y; d = Math.sqrt(dx * dx + dy * dy) || 0.01; ux = dx / d; uy = dy / d;
+    ex = b.x - ux * (rad(b) + 2); ey = b.y - uy * (rad(b) + 2);
+    l.line.setAttribute('x1', a.x); l.line.setAttribute('y1', a.y); l.line.setAttribute('x2', ex - ux * 6); l.line.setAttribute('y2', ey - uy * 6);
+    l.arrow.setAttribute('points', ex + ',' + ey + ' ' + (ex - ux * 8 - uy * 3.5) + ',' + (ey - uy * 8 + ux * 3.5) + ' ' + (ex - ux * 8 + uy * 3.5) + ',' + (ey - uy * 8 - ux * 3.5));
+    l.text.setAttribute('x', (a.x + b.x) / 2); l.text.setAttribute('y', (a.y + b.y) / 2 - 3);
+  }
+  view.setAttribute('transform', 'translate(' + tx + ',' + ty + ') scale(' + sc + ')');
+}
+function select(n) {
+  var l, on, k;
+  sel = n;
+  for (i = 0; i < nodes.length; i++) { k = nodes[i]; k.g.setAttribute('opacity', (!n || k === n || n.nb[k.id]) ? 1 : 0.12); }
+  for (i = 0; i < links.length; i++) {
+    l = links[i]; on = n && (l.a === n || l.b === n);
+    l.g.setAttribute('opacity', (!n || on) ? 1 : 0.06);
+    l.text.setAttribute('display', on ? 'inline' : 'none');
+    l.line.setAttribute('stroke', on ? (l.a === n ? '#1d4ed8' : '#b91c1c') : '#9aa3af');
+    l.arrow.setAttribute('fill', on ? (l.a === n ? '#1d4ed8' : '#b91c1c') : '#9aa3af');
+  }
+  document.getElementById('sel').innerHTML = '';
+  if (n) { document.getElementById('sel').appendChild(document.createTextNode((NAME[n.t] || n.t) + ' ' + n.label)); }
+  document.getElementById('bOpen').disabled = !n; document.getElementById('bFocus').disabled = !n;
+}
+// ---- interaction: drag node, pan background, wheel zoom ----
+var drag = null, pan = null, moved = false;
+function nodeOf(t) { while (t && t !== svg) { if (t.__n) { return t.__n; } t = t.parentNode; } return null; }
+svg.onmousedown = function (e) {
+  var n = nodeOf(e.target); moved = false;
+  if (n) { drag = {n: n, x: e.clientX, y: e.clientY, ox: n.x, oy: n.y}; } else { pan = {x: e.clientX, y: e.clientY, ox: tx, oy: ty}; }
+  e.preventDefault();
+};
+document.onmousemove = function (e) {
+  if (drag) { drag.n.x = drag.ox + (e.clientX - drag.x) / sc; drag.n.y = drag.oy + (e.clientY - drag.y) / sc; moved = true; place(); }
+  else if (pan) { tx = pan.ox + e.clientX - pan.x; ty = pan.oy + e.clientY - pan.y; moved = true; place(); }
+};
+document.onmouseup = function (e) {
+  if (!moved) { if (drag) { select(drag.n); } else if (pan) { select(null); } }
+  drag = null; pan = null;
+};
+svg.ondblclick = function (e) { var n = nodeOf(e.target); if (n) { ev('NAV', n); } };
+svg.addEventListener('wheel', function (e) {
+  var f = e.deltaY < 0 ? 1.15 : 1 / 1.15, r = svg.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  tx = mx - (mx - tx) * f; ty = my - (my - ty) * f; sc *= f; place(); e.preventDefault();
+});
+document.getElementById('bOpen').onclick = function () { if (sel) { ev('NAV', sel); } };
+document.getElementById('bFocus').onclick = function () { if (sel) { ev('FOCUS', sel); } };
+document.getElementById('q').onkeydown = function (e) {
+  if (e.keyCode !== 13) { return; }
+  var q = this.value.toUpperCase();
+  for (i = 0; i < nodes.length; i++) { if (q && nodes[i].label.toUpperCase().indexOf(q) >= 0) { select(nodes[i]); return; } }
+};
+window.onresize = function () { size(); };
+// ---- start ----
+if (!nodes.length) {
+  document.getElementById('msg').appendChild(document.createTextNode(G.message || 'Enter an object and choose Show graph.'));
+} else {
+  var seen = {}, lg = '';
+  for (i = 0; i < nodes.length; i++) { if (!seen[nodes[i].t]) { seen[nodes[i].t] = 1; lg += '<i style="background:' + (COL[nodes[i].t] || '#6b7280') + '"></i>' + (NAME[nodes[i].t] || nodes[i].t); } }
+  document.getElementById('leg').innerHTML = lg + ' &nbsp;| pale = SAP standard | dashed = inferred';
+  document.getElementById('info').appendChild(document.createTextNode(nodes.length + ' objects, ' + links.length + ' links' + (G.truncated ? ' (truncated at node limit)' : '')));
+  layout(); build(); place();
+}
+</script></body></html>
